@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+
+  /* Premium Dark Theme Color System (HSL) */
+  --bg-main: 224 24% 8%;
+  --bg-sidebar: 224 24% 6%;
+  --bg-card: 224 20% 12%;
+  --bg-card-hover: 224 20% 16%;
+  --bg-glass: 224 20% 10% / 0.7;
+  
+  --border-color: 224 16% 18%;
+  --border-glow: 217 91% 60% / 0.15;
+  
+  --text-primary: 0 0% 98%;
+  --text-secondary: 220 14% 72%;
+  --text-muted: 220 10% 48%;
+  
+  --primary: 217 91% 60%;
+  --primary-hover: 217 91% 68%;
+  --primary-glow: 217 91% 60% / 0.3;
+  
+  --success: 142 72% 50%;
+  --warning: 38 92% 50%;
+  --error: 0 84% 60%;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px 0 var(--primary-glow);
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: hsl(var(--bg-main));
+  color: hsl(var(--text-primary));
+  font-family: var(--font-sans);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-color));
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-muted));
+}
+
+/* Typography Utility */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: hsl(var(--text-primary));
+}
+
+/* Layout Elements */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: hsl(var(--bg-main));
+}
+
+.sidebar {
+  width: 260px;
+  background-color: hsl(var(--bg-sidebar));
+  border-right: 1px solid hsl(var(--border-color));
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 16px;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex-grow: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Glassmorphic elements */
+.glass-panel {
+  background-color: hsl(var(--bg-glass));
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border-color));
+}
+
+.card {
+  background-color: hsl(var(--bg-card));
+  border: 1px solid hsl(var(--border-color));
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  background-color: hsl(var(--bg-card-hover));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Premium Buttons & Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.btn-primary {
+  background-color: hsl(var(--primary));
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: hsl(var(--primary-hover));
+  box-shadow: 0 0 12px hsl(var(--primary) / 0.4);
+}
+.btn-primary:disabled {
+  background-color: hsl(var(--border-color));
+  color: hsl(var(--text-muted));
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: hsl(var(--border-color));
+  color: hsl(var(--text-secondary));
+}
+.btn-secondary:hover {
+  border-color: hsl(var(--text-muted));
+  background-color: hsl(var(--bg-card));
+  color: hsl(var(--text-primary));
+}
+
+.btn-danger {
+  background-color: hsl(var(--error) / 0.1);
+  border-color: hsl(var(--error) / 0.3);
+  color: hsl(var(--error));
+}
+.btn-danger:hover {
+  background-color: hsl(var(--error));
+  color: white;
+}
+
+/* Navigation List */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+  flex-grow: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  color: hsl(var(--text-secondary));
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+.nav-item:hover, .nav-item.active {
+  color: hsl(var(--text-primary));
+  background-color: hsl(var(--bg-card));
+}
+.nav-item.active {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 11px;
+}
+
+/* Input Fields */
+.input-field {
+  width: 100%;
+  background-color: hsl(var(--bg-sidebar));
+  border: 1px solid hsl(var(--border-color));
+  color: hsl(var(--text-primary));
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: all 0.2s ease;
+}
+.input-field:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15);
+}
+
+/* Code Snippet Styles */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: hsl(var(--bg-sidebar));
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid hsl(var(--border-color));
+}
+
+pre {
+  font-family: var(--font-mono);
+  background-color: hsl(var(--bg-sidebar));
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border-color));
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Custom Micro-Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header Panel styling */
+.header-panel {
+  height: 64px;
+  border-bottom: 1px solid hsl(var(--border-color));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
